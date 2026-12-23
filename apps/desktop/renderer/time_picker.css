@@ -1,0 +1,38 @@
+.xw-when { position:relative; display:inline-flex; align-items:center; min-width:0; max-width:100%; }
+.xw-when:has(input[hidden]) { display:none; }
+.xw-when input::-webkit-calendar-picker-indicator { display:none; }
+.xw-when input { padding-right:30px !important; min-width:0; }
+.xw-when > button { position:absolute; right:2px; width:25px; height:25px; display:grid; place-items:center;
+  border:none; background:none; padding:0; border-radius:6px; cursor:pointer; color:#427069; }
+.xw-when > button:hover { background:#dff1eb; color:#117361; }
+.xw-when > button svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-width:1.7; }
+.xw-when:has(:disabled, [readonly]) > button { opacity:.45; pointer-events:none; }
+#xwTime {
+  margin:auto; padding:21px; box-sizing:border-box; width:min(324px,calc(100vw - 32px)); max-height:calc(100vh - 28px);
+  background:white; color:#163c38; border:1px solid #d4e6e0; border-radius:17px;
+  box-shadow:0 15px 52px #092f302b; -webkit-app-region:no-drag;
+  font:14px/1.5 "Microsoft YaHei UI",sans-serif; font-variant-numeric:tabular-nums;
+}
+#xwTime::backdrop { background:#12383240; }
+#xwTime [hidden] { display:none; }
+#xwTime :is(header,footer,.xw-month,.xw-clock:not([hidden])) { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+#xwTime header { font-size:17px; margin-bottom:15px; }
+#xwTime button { cursor:pointer; background:none; color:#24504b; font:inherit; font-size:13px; border:none;
+  padding:0; height:32px; border-radius:8px; }
+#xwTime button:disabled { opacity:.35; cursor:default; }
+#xwTime button:hover:enabled { color:#096858; background:#e7f5f1; }
+#xwTime button:focus-visible { outline:2px solid #67bbaa; outline-offset:1px; }
+#xwTime [data-now] { color:#0e7665; padding:0 10px; background:#edf7f3; }
+#xwTime .xw-month button { display:grid; place-items:center; width:34px; }
+#xwTime .xw-month svg { width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+#xwTime .xw-days { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; }
+#xwTime .xw-days span { color:#63807c; font-size:12px; padding-block:9px 4px; }
+#xwTime button.today { color:#137866; font-weight:bold; box-shadow:inset 0 0 0 1px #94d1c2; }
+#xwTime .xw-clock:not([hidden]) { margin-top:16px; justify-content:center; gap:8px; color:#54726d; }
+#xwTime input { min-width:0; width:60px; padding:8px 0 8px 5px; font-size:16px; background:#f3f8f7;
+  border:1px solid #d6e8e4; border-radius:8px; color:#19443d; text-align:center; }
+#xwTime .xw-invalid:not(:empty) { color:#a24620; margin-top:10px; font-size:13px; }
+#xwTime footer { justify-content:flex-end; margin-top:20px; gap:9px; }
+#xwTime footer button { min-width:70px; height:35px; border:1px solid #dce9e5; }
+#xwTime button:is([aria-pressed=true],[data-accept]) { border:0; color:white; background:#137866; }
+#xwTime button:is([aria-pressed=true],[data-accept]):hover { color:white; background:#096554; }

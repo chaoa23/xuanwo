@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>漩涡军师</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<style>
+* { box-sizing:border-box; user-select:none; -webkit-user-drag:none; }
+[hidden] { display:none!important }
+body { margin:0; overflow:hidden; background:transparent; color:#f4faf8; font:var(--ui-label)/1.5 var(--ui-body); }
+main { width:var(--width,306px); --mint:var(--float-mint); }
+header,.grip,#open,.wave,.caption,.copy,#stop { display:flex; align-items:center }
+header,.line,#prompt,#composer {
+  position:relative; overflow:clip; isolation:isolate; border-radius:var(--radius,24px);
+  --base:var(--float-base);
+  background-color:color-mix(in srgb,var(--base) var(--opacity,94%),transparent);
+  box-shadow:inset 0 0 0 1px var(--float-edge);
+}
+header { margin-inline:auto; width:var(--compactWidth,306px); height:var(--header,50px);
+  padding:0 10px 0 14px; -webkit-app-region:drag; }
+.grip { width:27px; height:100%; color:#7c9791; cursor:grab; -webkit-app-region:drag }
+svg { flex:none; pointer-events:none }
+button { display:grid; place-items:center; padding:0; background:none; border:none; color:inherit;
+  cursor:pointer; -webkit-app-region:no-drag; font:inherit; border-radius:9px; }
+button:focus-visible { outline:2px solid var(--mint); outline-offset:1px }
+#open { height:34px; gap:9px; white-space:nowrap; }
+#open strong { font-size:15px; font-weight:600; letter-spacing:.4px; }
+#open:hover strong { color:var(--mint) }
+#status { color:#b2cbc4; margin-left:3px; font-size:12px; font-variant-numeric:tabular-nums; }
+[data-kind=ready] #status { color:var(--mint) }
+[data-kind=failed] #status { color:#ffc19d }
+.wave { justify-content:center; gap:2px; width:20px; height:22px; }
+.wave i { width:2.5px; height:6px; border-radius:2px; background:#7ce4bc; }
+.wave i:nth-child(2) { height:13px; }
+.wave i:nth-child(3) { height:20px; }
+.wave i:nth-child(4) { height:11px; }
+#fold { width:28px; height:28px; margin-left:3px; color:#bcdbd3; }
+#fold[aria-expanded=false] svg { transform:rotate(180deg); }
+main[data-kind=transcribing] #open { gap:6px; }
+#fold:hover { background:#2a4642 }
+#stop { justify-content:center; gap:6px; height:30px; width:59px; flex:none; margin-left:auto;
+  border-radius:15px; background:#2a413e; color:#e1eee9; font-size:12px; }
+#stop::before { content:""; width:7px; height:7px; border-radius:2px; background:currentColor }
+#stop:hover { background:#563b36; color:#ffccbd }
+#prompt,#composer { margin-top:var(--gap); --base:var(--float-card); }
+#prompt { padding:14px 18px 16px; }
+#prompt div,#composer { display:flex; align-items:center; gap:9px; }
+#prompt strong { color:var(--mint); font-size:13px; font-weight:600; }
+#prompt svg { width:17px; height:17px; color:var(--mint); }
+#skip { margin-left:auto; padding:3px 9px; color:var(--float-muted); font-size:12px; border-radius:12px; background:var(--float-chip); }
+#skip:hover { color:white; }
+#question { font-size:15px; line-height:23px; margin:7px 1px 0; overflow-wrap:anywhere; user-select:text; }
+#composer { height:54px; padding:0 10px 0 18px; }
+#composer:focus-within { box-shadow:inset 0 0 0 1px var(--mint); }
+#response { flex:1; min-width:0; background:none; border:0; outline:0; color:inherit; user-select:text; font:inherit; font-size:14px; caret-color:var(--mint); }
+#response::placeholder { color:var(--float-muted); }
+#submit { height:34px; width:34px; border-radius:50%; color:var(--float-base); background:var(--mint); }
+#submit:disabled { color:var(--float-muted); background:var(--float-chip); cursor:default; }
+#submit:hover:enabled { filter:brightness(1.1); }
+#list { margin-top:var(--gap); }
+#replies { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); align-items:start; gap:var(--gap) }
+.line { display:flex; flex-direction:column; min-width:0; padding:10px 12px 16px 24px; --accent:var(--mint);
+  --base:var(--float-card); }
+.line:focus-within { box-shadow:inset 0 0 0 1px var(--float-muted) }
+.caption { height:28px; gap:var(--ui-related); color:var(--accent); font-size:var(--ui-label); }
+.caption b { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; }
+.caption > svg { width:15px; height:15px; color:#80dbba; fill:currentColor; }
+.parts { max-height:var(--limit); margin:4px 0 0 -14px; padding-left:14px; overflow:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:var(--float-edge) transparent; }
+.line p { margin:0 3px 0 0; min-width:0;
+  scrollbar-width:thin; scrollbar-color:var(--float-edge) transparent; white-space:pre-wrap; overflow-wrap:anywhere; text-wrap:pretty;
+  font-size:15px; line-height:24px; letter-spacing:.2px; color:#f6fbf9; user-select:text; }
+.line p::selection { background:#b1efda; color:var(--float-base); }
+.copy { flex:none; gap:5px; width:65px; justify-content:center; color:var(--float-muted); height:28px; margin-left:auto;
+  font-size:12px; background:var(--float-chip); border-radius:14px; }
+.copy:hover,.copy[data-done] { background:color-mix(in srgb,var(--float-chip) 85%,white);color:white }
+.copy[data-done] { color:var(--mint) }
+.copy[data-done] span { display:none }
+.copy[data-done] .pages,.copy:not([data-done]) .tick { display:none }
+.multi .part { display:flex; align-items:center; gap:4px; min-height:32px; }
+.multi .part .copy { position:sticky; top:2px; bottom:2px; width:32px; height:26px; background:transparent; color:var(--mint); }
+.multi.ultimate .part .copy { color:#ffdfac; }
+.multi .part .copy:hover { background:#ffffff16; }
+.multi .part .copy span, .multi .caption .copy:not([data-done]) svg { display:none; }
+.multi .part .copy[data-error] svg { display:none; }
+.multi .part .copy[data-error] span { display:inline; }
+.copy[data-error] { color:#ffb59e; }
+#fold svg,.copy svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.7; fill:none;
+  stroke-linecap:round; stroke-linejoin:round; }
+#fold svg { width:17px; height:17px }
+@media(prefers-reduced-motion:no-preference) {
+  .wave i { animation:listen 2.4s ease-in-out infinite; animation-delay:calc(var(--offset,0) * -.15s) }
+  .wave i:nth-child(2) { --offset:1 }
+  .wave i:nth-child(3) { --offset:2 }
+  .wave i:nth-child(4) { --offset:3 }
+  .wave i:nth-child(5) { --offset:4 }
+  :is([data-kind=thinking],[data-kind=transcribing],[data-kind=pending]) .wave i { animation-name:think; animation-duration:.85s }
+  [data-kind=failed] .wave i { animation:none }
+  button { transition:background-color .14s,color .14s }
+  @keyframes listen { 0%,60%,100% { transform:scaleY(.9) } 30% { transform:scaleY(.62) } }
+  @keyframes think { 0%,100% { transform:scaleY(1) } 50% { transform:scaleY(.32) } }
+}
+html[data-tinted] {
+  & #stop, & #fold:hover { background:var(--float-chip); color:var(--float-muted) }
+  & #stop:hover { background:#563b36; color:#ffccbd }
+  & #status, & #fold, & .grip { color:var(--float-muted) }
+  & .wave i { background:var(--float-mint) }
+  & .caption>svg, & [data-kind=ready] #status { color:var(--float-mint) }
+}
+.line.ultimate {
+  --accent:#f6d595;
+  --base:color-mix(in srgb,var(--float-card) 90%,#986b30);
+  box-shadow:inset 0 0 0 1px #d8b471;
+}
+
+.line.ultimate .caption > svg { display:none; }
+.line.ultimate .caption::before { content:"✦"; font-size:16px; }
+.line.ultimate.pending p { color:#d2d6cd; font-size:13px; }
+.line.ultimate .copy { color:#ffdfac; }
+.line.ultimate .caption .copy { background:#fff0bb18; }
+.line.ultimate .copy:hover { background:#fff0bb2b; }
+.line.ultimate .copy:focus-visible { outline:1px solid #f6d595; }
+
+</style>
+  <link rel="stylesheet" href="./theme.css">
+  <script src="./theme.js"></script>
+</head><body>
+<main id="surface">
+  <header>
+    <div class="grip" aria-label="拖动悬浮窗">
+      <svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <circle cx="3" cy="3" r="1.3"/><circle cx="9" cy="3" r="1.3"/><circle cx="15" cy="3" r="1.3"/>
+        <circle cx="3" cy="9" r="1.3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="9" r="1.3"/>
+        <circle cx="3" cy="15" r="1.3"/><circle cx="9" cy="15" r="1.3"/><circle cx="15" cy="15" r="1.3"/>
+      </svg>
+    </div>
+    <button id="open" aria-label="打开漩涡军师">
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <strong>漩涡军师</strong><span id="status" role="status">监听中</span>
+    </button>
+    <button id="fold" hidden aria-controls="list" aria-label="收起建议">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+    </button>
+    <button id="stop" aria-label="停止监听">停止</button>
+  </header>
+  <section id="clarify" hidden>
+    <div id="prompt">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-12 8.5L4 21l1-4a9 9 0 1 1 16-6Z"/><path d="M10 8a2.25 2.25 0 1 1 3 2.4q-1 .5-1 1.7M12 15h.01"/></svg><strong>你的军师想问你个问题</strong><button id="skip">跳过</button></div>
+      <p id="question" role="status"></p>
+    </div>
+    <div id="composer">
+      <input id="response" autocomplete="off" maxlength="600" aria-labelledby="question" placeholder="回答军师，按回车继续">
+      <button id="submit" aria-label="回答军师" disabled><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+    </div>
+  </section>
+  <section id="list" aria-label="建议回复" hidden><div id="replies"></div></section>
+</main>
+<template id="draft">
+  <article class="line">
+    <div class="caption">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.9 4.7C5.7 6 4.4 7.8 4.3 10h3.5v6H1.6v-4.5c0-4.6 2.1-7.2 6.4-8.8zm9.5 0C15.2 6 13.9 7.8 13.8 10h3.5v6h-6.2v-4.5c0-4.6 2.1-7.2 6.4-8.8z"/></svg>
+      <b></b><button class="copy">
+    <svg class="pages" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8A2.5 2.5 0 0 0 3 5v9a2 2 0 0 0 2 2"/></svg>
+    <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>
+    <span>复制</span></button>
+    </div>
+    <div class="parts"></div>
+  </article>
+</template>
+</body></html>

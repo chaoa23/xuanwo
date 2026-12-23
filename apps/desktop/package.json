@@ -1,0 +1,31 @@
+{
+  "name": "xuanwo-public",
+  "version": "0.1.65",
+  "description": "漩涡情感分析 · 文本导入版",
+  "author": "漩涡项目",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build:win": "node scripts/build_windows.js",
+    "test": "node scripts/test_all.js",
+    "test:local-app": "node scripts/test_local_app.js",
+    "test:electron": "node scripts/test_local_electron.js",
+    "test:local-ai": "node scripts/test_local_ai_runtime.js",
+    "test:local-stats": "node scripts/test_local_conversation_stats.js",
+    "test:home-report": "node scripts/test_home_report_mapping.js",
+    "test:home-chat": "node scripts/test_home_chat.js",
+    "test:home-skeleton": "node scripts/test_home_report_skeleton.js",
+    "test:home-progress": "node scripts/test_home_analysis_progress.js",
+    "test:echo": "node scripts/test_echo_simulation.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "44.7.0"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "dependencies": {
+    "sharp": "0.34.5"
+  }
+}

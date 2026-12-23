@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>漩涡</title>
+    <link rel="stylesheet" href="./home.css" />
+    <link rel="stylesheet" href="./workspace.css" />
+    <link rel="stylesheet" href="./conversation.css" />
+    <link rel="stylesheet" href="./report.css" />
+    <link rel="stylesheet" href="./portrait.css" />
+    <link rel="stylesheet" href="./record_thread.css" />
+    <link rel="stylesheet" href="./decision.css" />
+    <link rel="stylesheet" href="./update.css" />
+    <link rel="stylesheet" href="./advisor.css" />
+    <link rel="stylesheet" href="./chat.css" />
+    <link rel="stylesheet" href="./charts.css" />
+    <link rel="stylesheet" href="./recent_report.css" />
+    <link rel="stylesheet" href="./chat_charts.css" />
+    <link rel="stylesheet" href="./hints.css">
+    <script defer src="./hints.js"></script>
+    <link rel="stylesheet" href="./time_picker.css">
+    <script defer src="./time_picker.js"></script>
+    <link rel="stylesheet" href="./theme.css">
+    <script src="./theme.js"></script>
+    <script defer src="./theme_logo.js"></script>
+    <link rel="stylesheet" href="./preferences.css">
+    <script defer src="./preferences.js"></script>
+    <link rel="stylesheet" href="./care.css">
+    <script defer src="./care.js"></script>
+  </head>
+  <body>
+    <svg class="icon-library" data-icons aria-hidden="true" width="0" height="0"><defs></defs></svg>
+    <script src="./icons.js"></script>
+    <header id="windowTitlebar" class="window-titlebar">
+      <div class="window-titlebar-drag-region">
+        <span class="window-titlebar-mark">漩</span>
+        <span class="window-titlebar-title">漩涡</span>
+      </div>
+      <div class="window-controls" aria-label="窗口控制">
+        <button type="button" class="window-control" data-window-control="minimize" aria-label="最小化">−</button>
+        <button type="button" class="window-control" data-window-control="maximize" aria-label="最大化">□</button>
+        <button type="button" class="window-control window-control-close" data-window-control="close" aria-label="关闭">×</button>
+      </div>
+    </header>
+
+    <section id="appView" class="app-view">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-lockup sidebar-brand">
+            <div id="appBrandIcon" class="brand-mark">漩</div>
+            <div>
+              <div class="brand-name">漩涡</div>
+              <div class="brand-subtitle">情绪与表达</div>
+            </div>
+          </div>
+
+          <nav class="main-nav" aria-label="主导航">
+            <button type="button" class="nav-item compose-nav" data-action="new-analysis"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-new"/></svg>新建分析</button>
+            <button type="button" class="nav-item active" data-view="dashboard"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-home"/></svg>首页</button>
+            <button type="button" class="nav-item" data-view="sessions"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-folder"/></svg>分析会话<span id="sessionCount"></span></button>
+          </nav>
+          <section id="sidebarRecent" class="sidebar-recent hidden">
+            <h2>最近会话</h2>
+            <div id="careRecent" hidden></div>
+            <div id="sidebarSessions"></div>
+          </section>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button type="button" class="nav-item" data-view="settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-settings"/></svg>设置</button>
+          <button id="userMenuButton" type="button" class="user-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenuPanel">
+            <span id="accountAvatar" class="profile-avatar"></span><span class="user-menu-copy"><b id="sidebarNickname">漩涡用户</b><small id="sidebarEmail">—</small></span>
+          </button>
+          <div id="userMenuPanel" class="user-menu-panel hidden" role="menu" aria-label="用户菜单">
+            <div class="user-menu-panel-head">
+              <span class="eyebrow">本地档案</span>
+              <b id="userMenuPanelName">漩涡用户</b>
+              <small id="userMenuPanelEmail">—</small>
+            </div>
+            <div class="user-menu-divider"></div>
+            <button type="button" class="user-menu-item" data-user-menu-action="settings" role="menuitem">
+              <span>设置</span>
+            </button>
+            <div class="user-menu-divider"></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="content-header">
+          <button id="chatBackReport" class="button soft compact" type="button" data-view="report">返回报告</button>
+          <h1 id="pageTitle">首页</h1>
+          <div class="content-header-actions">
+            <button id="chatSummaryRestore" type="button" class="hidden" aria-controls="chatContextPanel">显示关系概况</button>
+            <span id="headerStatus" class="header-status"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-shield"/></svg>本地模式</span>
+          </div>
+        </header>
+
+        <div class="view-stack">
+          <section id="dashboardView" class="content-view active" data-view-panel="dashboard">
+            <section class="dashboard-hero">
+              <div class="hero-copy">
+                <h2 id="dashboardGreeting">欢迎来到漩涡</h2>
+                <p id="dashboardHeroText"></p>
+                <button id="dashboardPrimaryAction" class="button primary" type="button"><span id="dashboardActionLabel">开始第一次分析</span></button>
+              </div>
+            </section>
+            <div class="home-columns">
+              <section class="home-history">
+                <div class="block-heading"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-clock"/></svg>最近会话</h2><button class="text-button" type="button" data-view="sessions">查看全部 </button></div>
+                <div id="dashboardSessions" class="recent-session-list"></div>
+              </section>
+              <section class="home-feature">
+                <div class="block-heading"><h2 id="featureTitle"></h2></div>
+                <div id="homeInsight"></div>
+              </section>
+            </div>
+          </section>
+
+          <section id="sessionsView" class="content-view" data-view-panel="sessions">
+            <div class="session-tools">
+              <label class="session-search"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-search"/></svg><input type="search" id="sessionSearch" placeholder="搜索备注名或会话名称" aria-label="搜索备注名或会话名称"></label>
+              <span id="sessionMatches" role="status"></span>
+            </div>
+            <div id="sessionList" class="session-list"></div>
+          </section>
+
+          <section id="importView" class="content-view import-view" data-view-panel="import">
+            <div id="embeddedExportSurface" class="embedded-export" aria-label="聊天文本导入"></div>
+          </section>
+
+          <section id="reportView" class="content-view report-view" data-view-panel="report">
+            <div class="report-mast">
+              <div class="report-toolbar">
+                <button class="report-return" type="button" data-view="sessions" aria-label="返回会话">返回</button>
+                <div id="reportFaces" class="report-faces" aria-hidden="true"></div>
+                <div class="report-identity">
+                  <div class="report-name-line">
+                    <h2 id="reportMeta">分析报告</h2>
+                    <button id="editReportNotes" type="button" data-tip="修改会话备注" aria-label="修改会话备注"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-edit"/></svg></button>
+                  </div>
+                  <span id="reportDate"></span>
+                </div>
+                <div class="report-toolbar-actions">
+                  <div id="updateMeter" hidden>
+                    <progress id="updateProgress" aria-label="报告更新进度"></progress>
+                    <span id="updateCount" aria-hidden="true"></span>
+                  </div>
+                  <button id="updateAnalysis" class="button soft" type="button">更新</button>
+                  <button id="openAdvisorButton" class="button soft" type="button">漩涡军师</button>
+                  <button id="openChatButton" class="button soft" type="button" data-action="open-chat">漩涡聊聊</button>
+                  <button id="openEchoButton" class="button primary" type="button" data-action="open-echo">前任回声</button>
+                </div>
+              </div>
+              <nav class="report-jumps" aria-label="报告章节" role="tablist">
+                <button id="tabOverview" type="button" role="tab" aria-controls="pageOverview" data-jump="reportTitle"><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-overview"/></svg>关系概览</button>
+                <button id="tabRecent" type="button" role="tab" aria-controls="pageRecent" data-jump="recentReport"><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wave"/></svg>近期动态</button>
+                <button id="tabHistory" type="button" role="tab" aria-controls="pageHistory" data-jump="reportTimeline"><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-timeline"/></svg>聊天脉络</button>
+                <button id="tabPortrait" type="button" role="tab" aria-controls="pagePortrait" data-jump="portraitBoard"><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-pair"/></svg>双方画像</button>
+                <button id="tabInteraction" type="button" role="tab" aria-controls="pageInteraction" data-jump="investmentBars"><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-dialogue"/></svg>双方互动</button>
+                <button id="tabData" type="button" role="tab" aria-controls="pageData" data-jump="reportMetrics"><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-chart"/></svg>聊天数据</button>
+                <button id="tabNext" type="button" role="tab" aria-controls="pageNext" data-jump="reportActions"><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-flag"/></svg>下一步</button>
+              </nav>
+            </div>
+            <div id="reportEmpty" class="report-empty panel-card"><div class="empty-line-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-report"/></svg></div><h3>分析结果会出现在这里</h3><p>先从一段真实的聊天记录开始，漩涡会把关系变化、双方情绪和投入线索整理成一份可以慢慢回看的报告。</p><button class="button primary" type="button" data-action="new-analysis">开始一次分析</button></div>
+            <div id="reportPending" class="report-pending panel-card hidden">
+              <div class="report-pending-heading">
+                <div id="reportPendingAvatar" class="report-pending-avatar">会</div>
+                <div class="report-pending-identity"><span class="eyebrow">分析会话</span><h2 id="reportPendingName">当前会话</h2><p id="reportPendingMeta">私聊 · 0 条消息</p></div>
+              </div>
+              <div class="report-pending-status-row" role="status">
+                <svg class="ui-icon" aria-hidden="true"><use id="reportStatusIcon" href="#ico-wave"/></svg>
+                <div>
+                  <div class="report-stage"><strong id="reportPendingStatus"></strong><span id="reportPendingStatusDetail"></span></div>
+                  <p id="reportPendingMessage" class="report-pending-message"></p>
+                </div>
+                <div class="pending-actions">
+                  <button id="reportCancelButton" class="button soft hidden" type="button" data-action="cancel-analysis">取消分析</button>
+                  <button id="reportCheckSettings" class="button soft hidden" type="button" data-view="settings">检查设置</button>
+                  <button id="reportRetryButton" class="button primary hidden" type="button" data-action="retry-analysis">重新分析</button>
+                </div>
+              </div>
+              <div id="reportPendingTrack" class="report-pending-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="分析进度"><span id="reportPendingProgressBar"></span></div>
+              <div class="report-pending-meta"><span id="reportPendingProgress"></span><span id="reportPendingJob"></span></div>
+              <div id="reportStreamingSections" class="report-stream-sections hidden" tabindex="0" aria-label="已生成的片段"></div>
+              <div id="reportStreamingSkeleton" class="report-streaming-skeleton" aria-label="正在生成的报告区块"></div>
+            </div>
+            <div id="reportContent" class="report-content hidden">
+              <div id="pageOverview" role="tabpanel" aria-labelledby="tabOverview" class="report-page active">
+                <button type="button" id="reportAlert" class="report-alert hidden" data-report-link="pageNext"><span id="reportAlertText"></span></button>
+                <section class="report-cover">
+                  <div class="cover-copy">
+                    <div id="reportScope" class="hidden"></div>
+                    <div id="reportLegacy" class="hidden"><span id="legacyReportNote"></span><button type="button" id="rebuildGlobalReport" class="report-link">重新分析</button></div>
+                    <h3 id="reportTitle"></h3>
+                    <p id="reportStateSummary"></p>
+                    <button type="button" id="moreOverview" class="report-link hidden" aria-expanded="false" aria-controls="reportStateSummary">展开全文</button>
+                    <div id="reportHeroTags"><span id="reportState"></span><span id="reportUserEmotion"></span><span id="reportStage"></span></div>
+                  </div>
+                </section>
+                <div class="overview-columns">
+                  <section class="report-sheet report-visual hidden" id="reportTrend" aria-label="互动趋势"></section>
+                  <section class="report-sheet" id="summaryCounts">
+                    <header><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-pie"/></svg>对话节奏</h3><button type="button" data-report-link="pageData" class="report-link">更多数据</button></header>
+                    <div class="report-donut-row"><div id="reportSplit"><div id="reportLikeScore"></div></div><div id="reportMessageBreakdown"></div></div>
+                    <div id="reportCompare"></div>
+                  </section>
+                </div>
+                <section class="report-sheet hidden" id="stageSheet">
+                  <header><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-timeline"/></svg><span>关系发展阶段</span></h3><button type="button" data-report-link="pageHistory" class="report-link">看聊天脉络</button></header>
+                  <div id="reportPhases"></div>
+                </section>
+                <section class="report-sheet" id="findingsSection">
+                  <header><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-spark"/></svg><span>关键观察</span></h3><button type="button" data-report-link="pageHistory" class="report-link">看时间线</button></header>
+                  <div id="reportFindings" class="report-findings"></div>
+                </section>
+                <section class="report-sheet hidden" id="adviceSheet">
+                  <header><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-flag"/></svg><span>长期相处建议</span></h3><button type="button" data-report-link="pageNext" class="report-link">查看下一步</button></header>
+                  <div id="reportOverviewNext"></div>
+                </section>
+                <details id="reportSupplement" class="report-footnote hidden"><summary>我的补充</summary><p id="reportSupplementText" class="report-supplement-text"></p></details>
+
+              </div>
+              <div id="pageRecent" role="tabpanel" aria-labelledby="tabRecent" class="report-page" hidden>
+                <div id="recentReport"></div>
+              </div>
+              <div id="pageHistory" role="tabpanel" aria-labelledby="tabHistory" class="report-page">
+                <section id="timelineSheet" class="report-sheet">
+                  <header><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-timeline"/></svg>关系时间线</h3><button class="report-link" type="button" data-action="timeline-view">查看列表</button></header>
+                  <div id="reportTimeline" class="timeline"></div>
+                </section>
+                <section class="report-sheet" id="phaseSheet"><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wave"/></svg>情绪变化</h3><div id="emotionTrend" class="emotion-trend"></div></section>
+                <section class="report-sheet" id="topicSheet"><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-topic"/></svg>聊天主题</h3><div id="reportTopics" class="report-topics"></div><div id="reportQuestions"></div></section>
+              </div>
+              <div id="pagePortrait" role="tabpanel" aria-labelledby="tabPortrait" class="report-page" hidden>
+                <div id="portraitBoard"></div>
+              </div>
+              <div id="pageInteraction" role="tabpanel" aria-labelledby="tabInteraction" class="report-page">
+                <section id="investmentSheet" class="report-sheet">
+                  <header><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-pair"/></svg>双方投入</h3><button class="report-link" type="button" data-action="investment-evidence" aria-controls="investmentEvidence">展开依据</button></header>
+                  <p id="investmentNote" class="report-section-intro"></p>
+                  <div class="comparison-layout"><div id="investmentBars" class="investment-bars"></div><div id="reportRadar" class="report-radar"></div></div>
+                  <div id="investmentEvidence" class="investment-evidence hidden"></div>
+                </section>
+                <div class="report-pairing">
+                  <section class="report-sheet report-visual hidden" id="reportExchange" aria-label="对话往来"></section>
+                  <section class="report-sheet report-visual hidden" id="reportExpression" aria-label="表达习惯"></section>
+                </div>
+                <section id="patternSheet" class="report-sheet"><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-pattern"/></svg>互动模式</h3><div id="reportPatterns" class="report-patterns"></div></section>
+                <section id="reportCommunication" class="report-sheet"><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-quote"/></svg>沟通风格</h3><div id="reportCommunicationContent" class="report-communication"></div></section>
+              </div>
+              <div id="pageData" role="tabpanel" aria-labelledby="tabData" class="report-page">
+                <div id="activityStatus" role="status" class="report-sheet hidden"></div>
+                <div class="report-pairing">
+                  <section class="report-sheet report-visual hidden" id="reportDistribution" aria-label="聊天数据图表"></section>
+                  <section id="activitySheet" class="report-sheet hidden">
+                  <header><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-chart"/></svg>聊天分布</h3><div class="period-switch" role="group" aria-label="时间分组">
+                    <button type="button" data-period="hours" aria-pressed="true">小时</button>
+                    <button type="button" data-period="weekdays" aria-pressed="false">星期</button>
+                  </div></header>
+                  <div id="activityLabel" aria-live="polite"></div><div id="activityGraph" role="group" aria-label="各时段消息条数"></div>
+                </section>
+                </div>
+                <section id="metricsSheet" class="report-sheet"><header><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-table"/></svg>详细统计</h3><div class="metrics-tools"><span id="reportMetricsConfidence"></span><button type="button" class="report-link" id="openRecordPatch"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-edit"/></svg>补入记录</button></div></header><div id="reportMetrics" class="report-metrics"></div></section>
+                <details id="reportQuality" class="report-footnote"><summary>哪些消息算进去了</summary><p id="reportQualityNote"></p><div id="reportQualityLimitations"></div></details>
+              </div>
+              <div id="pageNext" role="tabpanel" aria-labelledby="tabNext" class="report-page">
+                <section id="reportRiskSection" class="report-sheet"><header><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-alert"/></svg>需要留意</h3><span id="reportRiskLevel"></span></header><div id="reportRisks" class="report-risks"></div></section>
+                <section id="actionSheet" class="report-sheet"><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-flag"/></svg>行动建议</h3><div id="reportActions" class="report-actions"></div></section>
+                <section id="growthSheet" class="report-sheet"><h3><svg class="ui-icon report-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-leaf"/></svg>成长复盘</h3><div id="growthReview" class="growth-review"></div></section>
+              </div>
+            </div>
+            <section id="reportSupportAnswer" class="report-section report-ai-answer panel-card hidden"><div class="report-section-heading"><div><span id="reportSupportAnswerEyebrow" class="eyebrow">AI 辅助结果</span><h3 id="reportSupportAnswerTitle">帮助与陪伴</h3></div></div><div id="reportSupportAnswerText" class="report-ai-answer-text" tabindex="0" role="region" aria-label="AI 辅助返回内容"></div></section>
+            <p id="reportDisclaimer" class="report-disclaimer hidden"></p>
+          </section>
+
+          <section id="careView" class="content-view care-view" data-view-panel="care"></section>
+          <section id="chatView" class="content-view chat-view" data-view-panel="chat">
+            <div id="chatLayout" class="conversation-layout">
+              <div id="chatSummaryResize" class="chat-grip" role="separator" tabindex="0" aria-label="调整关系概况宽度" aria-controls="chatContextPanel" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-tip="左右拖动，拖到最右隐藏，双击还原"></div>
+              <aside id="chatContextPanel" class="context-panel" aria-label="关系概况">
+                <div id="chatSummaryBody">
+                <div class="chat-heading"><p id="chatContextMeta"></p></div>
+            <section id="chatSummary" class="chat-summary panel-card">
+              <div class="chat-summary-heading"><div><span class="eyebrow">关系概况</span><h3 id="chatSummaryHeadline">正在读取当前分析</h3></div><span id="chatSummaryStatus" class="chat-summary-status">等待连接</span></div>
+              <p id="chatSummaryText" class="chat-summary-text"></p>
+              <div id="chatSummaryDetails" class="chat-summary-details"></div>
+              <div id="chatSafety" class="chat-safety hidden"></div>
+            </section>
+                </div>
+              </aside>
+              <div class="message-column thread">
+            <section id="chatMessages" class="thread-messages" tabindex="0" aria-live="polite" aria-label="漩涡聊聊消息"></section>
+            <div id="chatStreamStatus" class="chat-stream-status" data-state="idle" aria-live="polite">准备连接聊天</div>
+            <div id="chatSuggestions" class="chat-suggestions" aria-label="推荐话题"></div>
+            <form id="chatComposer" class="chat-composer">
+              <div id="chatComposerResize" class="chat-grip" role="separator" tabindex="0" aria-label="调整输入框高度" aria-controls="chatInput" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-tip="上下拖动，双击还原"></div>
+              <div id="chatQuoteDraft" hidden>
+                <button type="button" id="editChatQuotes" data-tip="查看或调整引用"></button>
+                <button type="button" id="clearChatQuotes" data-tip="移除全部引用" aria-label="移除全部引用"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-close"/></svg></button>
+              </div>
+              <textarea id="chatInput" aria-label="消息" rows="3" maxlength="12000"></textarea>
+              <div class="chat-composer-actions">
+                <button type="button" id="openChatQuotes" data-tip="引用聊天记录" aria-label="引用聊天记录" aria-haspopup="dialog" aria-controls="chatQuotesDialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-quote"/></svg></button>
+                <button type="button" id="openChatCharts" data-tip="查看会话图表" aria-label="查看会话图表" aria-haspopup="dialog" aria-controls="chatChartsDialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-chart"/></svg></button>
+                <span id="chatComposerHint" class="chat-composer-hint"></span>
+                <button id="chatCancelButton" class="button soft hidden" type="button">停止回复</button>
+                <button id="chatRetryButton" class="button soft hidden" type="button">重试</button>
+                <button id="chatSendButton" class="button primary" type="submit" aria-keyshortcuts="Enter">发送</button>
+              </div>
+            </form>
+              </div>
+            </div>
+          </section>
+
+          <section id="echoView" class="content-view echo-view" data-view-panel="echo">
+            <section id="echoSetupView" class="echo-launch">
+              <div class="echo-toolbar">
+                <button class="text-button" type="button" data-view="report">返回报告</button>
+                <button id="echoDeleteSessionButton" class="text-button hidden" type="button">删除这次练习</button>
+              </div>
+              <div class="echo-sheet">
+                <header class="echo-person">
+                  <svg class="echo-ripples" viewBox="0 0 360 120" fill="none" aria-hidden="true">
+                    <g transform="translate(223 69)" stroke="currentColor">
+                      <ellipse rx="185" ry="59" opacity=".15"/><ellipse rx="151" ry="47" opacity=".25"/>
+                      <ellipse rx="117" ry="36" opacity=".36"/><ellipse rx="83" ry="25" opacity=".48"/>
+                      <ellipse rx="52" ry="15" opacity=".65"/><ellipse rx="24" ry="7"/>
+                      <path d="M0 -46C-3 -39 -8 -34 -8 -29a8 8 0 0 0 16 0C8 -34 3 -39 0 -46Z" fill="currentColor"/>
+                    </g>
+                  </svg>
+                  <div id="echoSetupAvatar" aria-hidden="true"></div>
+                  <div><h2 id="echoSetupName"></h2><p class="echo-disclosure">AI 模拟练习，消息不会发给对方。</p></div>
+                </header>
+                <div id="echoResumeView" class="echo-sheet-body hidden">
+                  <div class="echo-resume-heading">
+                    <h3 id="echoResumeTitle"></h3>
+                    <select id="echoHistorySelect" aria-label="切换已有练习"></select>
+                  </div>
+                  <p id="echoResumeMeta"></p>
+                  <div id="echoResumePreview"></div>
+                  <div class="echo-launch-actions">
+                    <span id="echoResumeNote"></span>
+                    <button id="echoToContinuityButton" class="button soft" type="button">换个练习</button>
+                    <button id="echoResumeButton" class="button primary" type="button"><span id="echoResumeLabel">继续练习</span></button>
+                  </div>
+                </div>
+                <div id="echoPracticeView" class="echo-sheet-body">
+                  <div class="echo-resume-heading">
+                    <h3 id="echoSetupHint">想练习什么？</h3>
+                    <button id="echoBackToPurposeButton" class="text-button hidden" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#ico-history"/></svg>已有练习</button>
+                  </div>
+                  <div id="echoPurposeChoices" role="group" aria-labelledby="echoSetupHint">
+                    <button type="button" data-echo-purpose="closure"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-leaf"/></svg>走出这段感情</button>
+                    <button type="button" data-echo-purpose="reconnect"><svg class="ui-icon" aria-hidden="true"><use href="#report-dialogue"/></svg>重新认识</button>
+                    <button type="button" data-echo-purpose="apology_review"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-history"/></svg>道歉与复盘</button>
+                    <button type="button" data-echo-purpose="custom"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-edit"/></svg>自定义</button>
+                  </div>
+                  <label id="echoCustomGoalWrap" class="hidden"><textarea id="echoCustomGoal" rows="2" maxlength="1000" aria-label="自定义练习目标" placeholder="比如，练习如何说出自己的界限"></textarea></label>
+                  <section id="echoContinuityView">
+                    <h3 id="echoContinuityHint">从哪里开始？</h3>
+                    <div id="echoContinuityChoices" role="group" aria-labelledby="echoContinuityHint">
+                      <button type="button" data-echo-continuity="from_start"><strong>从初识开始</strong><span>只模仿说话习惯，不带入过去的经历。</span></button>
+                      <button type="button" data-echo-continuity="from_current"><strong>从当前状态开始</strong><span>接着最近的聊天，参考你们之前的经历。</span></button>
+                    </div>
+                  </section>
+                  <div class="echo-launch-actions">
+                    <label id="echoConsentWrap">
+                      <input id="echoConsentCheckbox" type="checkbox">
+                      <span>我明白回复由 AI 模拟，不代表本人想法。<small>练习会将相关记录发给已配置的 AI 服务，可能产生费用。</small></span>
+                    </label>
+                    <span id="echoMatchNote" class="hidden">已找到相同练习，可以接着聊。</span>
+                    <button id="echoConfirmButton" class="button primary" type="button" disabled><span id="echoConfirmLabel">开始练习</span></button>
+                  </div>
+                </div>
+                <div id="echoLaunchError" role="alert"></div>
+              </div>
+            </section>
+            <section id="echoChatView" class="echo-chat-view conversation-layout hidden">
+              <header class="thread-header">
+                <button id="echoBack" class="thread-tool" type="button" data-view="report" aria-label="返回报告">返回</button>
+                <h2 id="echoContactName">对方</h2>
+                <span id="echoTypingLabel" class="thread-ai" role="status" data-tip="AI 模拟，不是对方本人。内容只发送给你配置的 AI 服务。">AI 模拟</span>
+                <button id="toggleEchoPanel" class="thread-tool" type="button" aria-expanded="false" aria-controls="echoContextPanel" data-tip="会话设置" aria-label="会话设置"><svg class="ui-icon" aria-hidden="true"><use href="#ico-context"/></svg></button>
+                <button id="echoFullscreen" class="thread-tool" type="button" data-tip="全屏 (F11)" aria-label="全屏" aria-keyshortcuts="F11" aria-pressed="false">
+                  <svg class="ui-icon" aria-hidden="true"><use href="#ico-fullscreen"/><use href="#ico-restore"/></svg>
+                </button>
+              </header>
+              <aside id="echoContextPanel" class="context-panel hidden">
+                <div class="echo-practice-heading">
+                  <div><h2 id="echoChatTitle">模拟练习</h2><span id="echoContinuityBadge"></span></div>
+                  <button id="echoChangePracticeButton" class="text-button" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#ico-practice"/></svg>换个练习</button>
+                </div>
+                <p id="echoChatMeta"></p>
+                <div class="echo-presence"><span id="echoConnectionState" data-state="idle">未连接</span><span id="echoSummaryStatus"></span></div>
+                <section id="echoSummary" class="echo-summary"><h3 id="echoSummaryHeadline">模拟范围</h3><p id="echoSummaryText"></p></section>
+                <details id="echoSettingsDetails" class="echo-settings">
+                  <summary>模拟设置</summary>
+                  <div class="echo-settings-body">
+                    <label class="echo-toggle"><input id="echoProactiveEnabled" type="checkbox" disabled><span>允许 AI 主动发消息</span></label>
+                    <p>本地版不会主动发消息。免打扰时段仅保存偏好。</p>
+                    <div class="echo-quiet-hours"><label>免打扰开始<input id="echoQuietStart" type="time" value="22:00"></label><label>免打扰结束<input id="echoQuietEnd" type="time" value="08:00"></label></div>
+                    <button id="echoSaveSettingsButton" class="button soft compact" type="button">保存设置</button>
+                  </div>
+                </details>
+                <div id="echoSuggestions" class="chat-suggestions" aria-label="模拟推荐话题"></div>
+                <button id="echoPanelDelete" class="text-button hidden" type="button">删除这次练习</button>
+              </aside>
+              <div class="message-column thread">
+                <div class="echo-scroll-area">
+                  <section id="echoMessages" class="thread-messages" tabindex="0" aria-live="polite" aria-label="前任回声 AI 模拟消息"></section>
+                  <button id="echoJumpLatest" type="button" class="hidden" aria-label="回到最新消息">回到最新</button>
+                </div>
+                <div id="echoStreamStatus" class="chat-stream-status" data-state="idle" aria-live="polite"></div>
+                <div id="echoComposerHint" role="status"></div>
+                <form id="echoComposer" class="chat-composer">
+                  <div id="echoComposerResize" class="chat-grip" role="separator" tabindex="0" aria-label="调整输入框高度" aria-controls="echoInput" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-tip="上下拖动，双击还原"></div>
+                  <textarea id="echoInput" aria-label="消息" rows="3" maxlength="12000"></textarea>
+                  <div class="chat-composer-actions">
+                    <button id="echoCancelButton" class="button soft hidden" type="button">停止回复</button>
+                    <button id="echoRetryButton" class="button soft hidden" type="button">重试</button>
+                    <button id="echoSendButton" class="button primary" type="submit" aria-keyshortcuts="Enter">发送</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </section>
+
+          <section id="settingsView" class="content-view" data-view-panel="settings">
+            <div class="pref-header">
+              <nav class="pref-tabs" role="tablist" aria-label="设置分类">
+                <button id="prefs-api" type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="pane-api"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-plug"/></svg>API 设置</button>
+                <button id="prefs-theme" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="pane-theme"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 0-9 9c3 0 3-2 2-3.6-.8-1.4.1-3.4 2.1-3.4H19a2 2 0 0 0 2-2Z"/><circle cx="7" cy="12" r=".9"/><circle cx="10" cy="7.5" r=".9"/><circle cx="15" cy="8" r=".9"/></svg>外观主题</button>
+                <button id="prefs-bell" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="pane-bell"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a6 6 0 0 0-12 0c0 5-2.5 5-2.5 7h17C20.5 15 18 15 18 10ZM10 20q2 2 4 0M12 2v2"/></svg>通知与悬浮窗</button>
+              </nav>
+              <span id="settingsVersion" hidden></span>
+            </div>
+            <div id="pane-api" class="settings-layout" role="tabpanel" aria-labelledby="prefs-api">
+              <section class="settings-panel">
+                <div class="settings-heading">
+                  <div class="settings-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-plug"/></svg></div>
+                  <div><h2>连接 AI 服务</h2><p>支持 OpenAI 兼容接口和本机模型</p></div>
+                </div>
+                <form id="settingsForm" class="settings-form">
+                  <label class="form-field"><span>昵称</span><input id="settingsNickname" type="text" maxlength="24" placeholder="你的昵称"></label>
+                  <div class="form-field">
+                    <div class="api-address-label">
+                      <label for="settingsBaseUrl">API 地址</label>
+                      <label class="proxy-choice" data-tip="跟随 Windows 系统代理，本机地址始终直连"><input id="settingsSystemProxy" type="checkbox" role="switch" checked>使用系统代理</label>
+                    </div>
+                    <input id="settingsBaseUrl" type="url" placeholder="https://api.example.com/v1" required>
+                    <small>本机服务始终直连，可用 http://localhost:端口/v1</small>
+                  </div>
+                  <div class="form-field key-field">
+                    <label for="settingsApiKey">API Key</label>
+                    <div class="key-input"><input id="settingsApiKey" type="password" aria-describedby="settingsKeyStatus" autocomplete="off" placeholder="填写 API Key"><button type="button" id="toggleKey" aria-label="显示密钥" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-eye"/><use href="#ico-eye-off"/></svg></button></div>
+                    <small id="settingsKeyStatus">本机 HTTP 服务可留空。</small>
+                    <label id="clearKeyLabel" class="hidden"><input id="settingsClearApiKey" type="checkbox">清除已保存的 Key</label>
+                  </div>
+                  <div class="form-field model-field">
+                    <label for="settingsModel">模型名称</label>
+                    <div class="model-input">
+                      <input id="settingsModel" type="text" maxlength="200" placeholder="填写或选择模型 ID" required>
+                      <button id="settingsFetchModels" class="button soft" type="button" aria-haspopup="dialog" aria-controls="modelPicker">
+                        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-3l-2 3m0-5v5h5m-5 4a8 8 0 0 0 14 3l2-3m0 5v-5h-5"/></svg><span id="settingsFetchLabel">获取可用模型</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="settings-actions">
+                    <p id="settingsMessage" class="form-message" role="status"></p>
+                    <button id="settingsTestConnection" class="button soft" type="button" data-tip="测试当前填写的配置，不会保存"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wave"/></svg>测试连接</button>
+                    <button id="settingsSave" class="button primary" type="submit">保存设置</button>
+                  </div>
+                </form>
+              </section>
+              <aside class="privacy-pane">
+                <div class="privacy-art" aria-hidden="true"></div>
+                <div class="privacy-copy">
+                  <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-shield"/></svg>数据与隐私</h3>
+                  <p>密钥由系统加密，保存在这台电脑上。</p>
+                  <p>分析、聊天、试连和心理援助使用配置的模型，可能计费。发现风险时会自动复核本人片段，参考画像与援助摘要。</p>
+                  <p>删除本地会话不会清除服务商留存的记录。</p>
+                </div>
+              </aside>
+            </div>
+            <div id="pane-theme" class="settings-layout" role="tabpanel" aria-labelledby="prefs-theme" hidden>
+              <section class="settings-panel">
+                <div class="settings-heading"><div class="settings-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 0-9 9c3 0 3-2 2-3.6-.8-1.4.1-3.4 2.1-3.4H19a2 2 0 0 0 2-2Z"/><circle cx="7" cy="12" r=".9"/><circle cx="10" cy="7.5" r=".9"/><circle cx="15" cy="8" r=".9"/></svg></div><div><h2>主题色</h2><p>选取喜欢的颜色，自动保存到本机。</p></div></div>
+                <div id="themeSwatches" role="group" aria-label="预设主题色"></div>
+                <div class="custom-heading">
+                  <label for="themeHex">自定义颜色</label>
+                  <button id="themeReset" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2 5M4 5v7h7"/></svg>恢复默认</button>
+                </div>
+                <div class="custom-theme">
+                  <input id="themeHue" type="range" min="0" max="359" step="1" aria-label="主题色相">
+                  <label class="theme-code"><i></i><input id="themeHex" type="text" autocomplete="off" spellcheck="false" maxlength="7" aria-describedby="themeMessage"></label>
+                </div>
+                <div id="themeMessage" role="status"></div>
+                <div class="theme-icon-row">
+                  <button type="button" class="button soft" id="themeDesktopIcon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>同步桌面图标</button>
+                  <span id="themeIconMessage" role="status">创建或更新本版快捷方式，以后随主题换色</span>
+                </div>
+              </section>
+              <aside class="sample-pane">
+                <div class="sample-lake"></div>
+                <div class="sample-chat">
+                  <div class="sample-heading"><strong>效果预览</strong><span id="sampleName"></span></div>
+                  <div class="sample-turn">周末去看日落吗？</div>
+                  <div class="sample-turn own">好啊 我带相机</div>
+                  <div class="sample-float"><div class="sample-wave"><i></i><i></i><i></i><i></i><i></i></div><strong>漩涡军师</strong><span>监听中</span><div class="sample-stop">停止</div></div>
+                </div>
+              </aside>
+            </div>
+            <div id="pane-bell" class="settings-layout" role="tabpanel" aria-labelledby="prefs-bell" hidden>
+              <section class="settings-panel">
+                <div class="settings-heading"><div class="settings-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a6 6 0 0 0-12 0c0 5-2.5 5-2.5 7h17C20.5 15 18 15 18 10ZM10 20q2 2 4 0M12 2v2"/></svg></div><div><h2>通知与悬浮窗</h2><p>这里的更改会立即生效。</p></div></div>
+                <div class="pref-list">
+                  <label class="pref-row"><span><b>分析报告完成</b><small>新建分析或更新报告成功时提醒</small></span><input type="checkbox" role="switch" data-option="report" aria-label="分析报告完成" checked disabled></label>
+                  <label class="pref-row"><span><b>军师建议就绪</b><small>自动或手动生成建议后提醒</small></span><input type="checkbox" role="switch" data-option="advisor" aria-label="军师建议就绪" checked disabled></label>
+                  <label class="pref-row"><span><b>通知声音</b><small>使用 Windows 默认提示音</small></span><input type="checkbox" role="switch" data-option="sound" aria-label="通知声音" checked disabled></label>
+                  <label class="pref-row"><span><b>显示军师悬浮窗</b><small>开启自动建议时，在桌面置顶显示回复草稿</small></span><input type="checkbox" role="switch" data-option="float" aria-label="显示军师悬浮窗" checked disabled></label>
+                </div>
+                <label class="float-opacity" for="floatOpacity">
+                  <span>悬浮窗不透明度</span>
+                  <input id="floatOpacity" type="range" min="80" max="100" step="1" value="94">
+                  <output id="opacityValue" for="floatOpacity">94%</output>
+                </label>
+                <div id="notificationMessage" role="status"></div>
+              </section>
+              <aside class="privacy-pane">
+                <div class="privacy-art" aria-hidden="true"></div>
+                <div class="privacy-copy">
+                  <h3><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a6 6 0 0 0-12 0c0 5-2.5 5-2.5 7h17C20.5 15 18 15 18 10ZM10 20q2 2 4 0M12 2v2"/></svg>桌面提醒</h3>
+                  <p>系统通知显示会话头像和任务状态，隐藏姓名与聊天内容。点击可打开对应窗口。横幅和声音受 Windows 勿扰模式及通知设置影响。</p>
+                  <p>悬浮窗会显示回复草稿。隐藏后，军师仍会监听，你也可以在军师页随时切换。</p>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </main>
+    </section>
+
+    <dialog id="sessionNotesDialog" aria-labelledby="sessionNotesTitle">
+      <form id="sessionNotesForm">
+        <header>
+          <div id="sessionNotesFace"></div>
+          <div><h2 id="sessionNotesTitle">修改会话备注</h2><p id="sessionNotesOriginal"></p></div>
+          <button type="button" id="sessionNotesClose" aria-label="关闭"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-close"/></svg></button>
+        </header>
+        <label class="notes-field">
+          <span>备注名<small>仅本机显示，不发给 AI</small></span>
+          <input id="sessionRemark" maxlength="40" type="text" autocomplete="off" autofocus>
+        </label>
+        <label class="notes-field">
+          <span>给 AI 的补充<small id="sessionSupplementCount"></small></span>
+          <textarea id="sessionSupplement" rows="5" maxlength="4000" placeholder="例如，你们怎么认识的、最近发生了什么，或希望 AI 特别留意的细节。"></textarea>
+        </label>
+        <p class="notes-help">补充会用于后续分析、漩涡聊聊和漩涡军师。清空后保存即可移除。</p>
+        <label id="sessionRebuildChoice"><input type="checkbox" id="sessionRebuild">用现有记录重新分析报告（会调用 API）</label>
+        <p id="sessionNotesError" role="alert" hidden></p>
+        <footer>
+          <button type="button" class="button soft" id="sessionNotesCancel">取消</button>
+          <button type="submit" class="button primary" id="sessionNotesSave">保存</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="modelPicker" aria-labelledby="modelPickerTitle">
+      <header>
+        <h2 id="modelPickerTitle">选择模型</h2>
+        <span id="modelCount" role="status"></span>
+        <button type="button" id="modelClose" aria-label="关闭"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-close"/></svg></button>
+      </header>
+      <label class="model-search">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-search"/></svg>
+        <input id="modelSearch" type="search" aria-label="搜索模型 ID" placeholder="搜索模型 ID" autocomplete="off" autofocus>
+      </label>
+      <div id="modelOptions" aria-label="服务商返回的模型"></div>
+      <footer>选择后点击「保存设置」，再测试模型能否回复。</footer>
+    </dialog>
+
+    <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="confirm-modal panel-card"><span class="eyebrow">删除前再想一想</span><h2 id="confirmTitle">确定要删除这个会话吗？</h2><p id="confirmMessage">这里会显示一段基于当前记录的确认提醒。</p><div class="confirm-actions"><button id="cancelDelete" class="button soft" type="button">再想一想</button><button id="confirmDelete" class="button danger" type="button" disabled><span id="deleteCountdown">5</span> 秒后删除</button></div></div>
+    </div>
+
+    <div id="evidenceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="evidenceTitle" aria-describedby="evidenceStatus">
+      <div class="evidence-modal thread">
+        <header class="thread-header"><h2 id="evidenceTitle">聊天依据</h2><span id="evidenceRef" class="thread-info"></span><button id="closeEvidence" class="thread-tool" type="button" aria-label="关闭聊天依据"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-close"/></svg></button></header>
+        <div id="evidenceMessages" class="thread-messages" tabindex="0" aria-label="本条依据及前后文"></div>
+        <div class="evidence-actions"><p id="evidenceStatus" role="status">正在读取聊天依据……</p><button id="closeEvidenceBottom" class="button soft" type="button">关闭</button></div>
+      </div>
+    </div>
+
+    <div id="debugDataModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="debugDataTitle">
+      <div class="debug-data-modal panel-card">
+        <div class="debug-data-heading">
+          <div><span class="eyebrow">导入回调</span><h2 id="debugDataTitle">主页面收到的数据</h2><p id="debugDataSummary">暂时还没有收到文本导入模块的回调。</p></div>
+          <button id="closeDebugData" class="icon-button" type="button" aria-label="关闭调试数据">×</button>
+        </div>
+        <div class="debug-data-extra">
+          <div class="debug-data-file"><span>聊天记录文件位置</span><code id="debugDataFilePath">暂时没有收到文件位置。</code></div>
+          <div class="debug-data-chat"><span>具体聊天记录</span><pre id="debugDataChatText">暂时没有收到聊天记录。</pre></div>
+        </div>
+        <pre id="debugDataContent" class="debug-data-content">暂时还没有收到文本导入模块的回调。</pre>
+        <div class="debug-data-actions"><button id="copyDebugData" class="button soft" type="button">复制数据</button><button id="closeDebugDataBottom" class="button primary" type="button">关闭</button></div>
+      </div>
+    </div>
+
+    <dialog id="updateVoiceDialog" aria-labelledby="updateVoiceTitle" aria-describedby="updateVoiceHint">
+      <header>
+        <span class="voice-mark"><svg class="ui-icon" aria-hidden="true"><use href="#report-voice"/></svg></span>
+        <div><small id="updateVoiceMeta"></small><h2 id="updateVoiceTitle"></h2></div>
+        <button type="button" id="updateVoiceClose" aria-label="取消本次更新"><svg class="ui-icon" aria-hidden="true"><use href="#ico-close"/></svg></button>
+      </header>
+      <progress id="updateVoiceBar" max="1" value="0" hidden aria-label="转写进度"></progress>
+      <p id="updateVoiceHint"></p>
+      <footer>
+        <button id="updateVoiceSkip" class="button soft" type="button">仅用文字</button>
+        <button id="updateVoiceConfirm" class="button primary" type="button">转为文字</button>
+      </footer>
+    </dialog>
+    <div id="updateNotice" popover="auto" role="status">
+      <span class="sync-symbol"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-clock"/></svg></span>
+      <div><strong id="recordNoticeTitle"></strong><p id="recordNoticeTime"></p></div>
+    </div>
+    <dialog id="recordDialog" class="record-thread" aria-labelledby="patchTitle">
+      <header>
+        <span id="patchAvatar"></span>
+        <div class="patch-person"><h2 id="patchTitle"></h2><p id="patchWho"></p></div>
+        <button type="button" id="patchBulk" class="patch-link" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-clipboard"/></svg>批量粘贴</button>
+        <button type="button" id="patchAction" class="button primary" disabled>更新分析</button>
+        <button type="button" id="patchClose" aria-label="关闭"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-close"/></svg></button>
+      </header>
+      <section id="patchLog" tabindex="0" aria-label="聊天记录">
+        <div id="patchHistory" class="record-rows"></div>
+        <div id="patchSummary" role="status"></div>
+        <div id="patchRows" class="record-rows" aria-label="待补入的消息"></div>
+      </section>
+      <div id="patchDiscard" hidden>
+        <span>关闭会丢弃还没补入的消息。</span>
+        <button type="button" id="patchKeep">继续编辑</button>
+        <button type="button" id="patchDrop">放弃</button>
+      </div>
+      <p id="patchError" role="alert" hidden></p>
+      <form id="patchEditor">
+        <div class="patch-toolbar">
+          <div id="patchSides" role="group" aria-label="发言人">
+            <button type="button" id="patchPeer" class="peer" aria-pressed="true"></button>
+            <button type="button" id="patchSelf" class="self" aria-pressed="false"></button>
+          </div>
+          <label id="patchBatchTitle" for="patchBatch" hidden>粘贴带发言人和时间的聊天记录</label>
+          <div class="patch-date">
+            <input type="date" id="patchDay" aria-label="消息日期" required>
+            <input type="time" id="patchTime" aria-label="消息时间" required>
+          </div>
+        </div>
+        <div class="patch-composer">
+          <textarea id="patchText" aria-label="消息内容" rows="2" maxlength="120000" spellcheck="false"></textarea>
+          <textarea id="patchBatch" aria-label="批量粘贴" rows="4" maxlength="120000" spellcheck="false" hidden placeholder="我 20:30  今天忙完了吗？&#10;对方 20:32  刚刚到家"></textarea>
+          <div class="patch-actions">
+            <span class="patch-hint"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-edit"/></svg><span id="patchTip"></span></span>
+            <button type="button" class="patch-link" id="patchDelete" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-delete"/></svg>删除</button>
+            <button type="button" class="patch-link" id="patchBack" hidden>取消</button>
+            <button type="submit" id="patchAdd" class="button primary" disabled>添加</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="chatQuotesDialog" class="chat-modal" aria-labelledby="chatQuotesTitle">
+      <header>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-quote"/></svg>
+        <h2 id="chatQuotesTitle">引用聊天记录</h2>
+        <span id="chatQuotesName"></span>
+        <span id="chatQuotesSynced" role="status" hidden></span>
+        <button type="button" id="chatQuotesClose" aria-label="关闭"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-close"/></svg></button>
+      </header>
+      <div class="quotes-filter">
+        <label><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-search"/></svg>
+          <input type="search" id="chatQuotesSearch" autocomplete="off" aria-label="搜索聊天记录" placeholder="搜索聊天记录" maxlength="100" autofocus>
+        </label>
+        <button id="chatQuotesChosen" type="button" aria-pressed="false">已选 0</button>
+      </div>
+      <div id="chatQuotesScroll" class="record-thread" tabindex="0" aria-label="聊天记录">
+        <button type="button" id="chatQuotesMore" hidden>查看更早的消息</button>
+        <div id="chatQuotesRows" class="record-rows"></div>
+      </div>
+      <footer>
+        <span id="chatQuotesCount" role="status"></span>
+        <button class="button soft" type="button" id="chatQuotesCancel">取消</button>
+        <button class="button primary" type="button" id="chatQuotesConfirm">引用</button>
+      </footer>
+    </dialog>
+    <dialog id="chatChartsDialog" class="chat-modal" aria-labelledby="chatChartsHeading">
+      <header>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#report-chart"/></svg>
+        <h2 id="chatChartsHeading">会话图表</h2><span id="chatChartsName"></span>
+        <button id="chatChartsClose" aria-label="关闭" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-close"/></svg></button>
+      </header>
+      <div class="chart-browser">
+        <nav id="chartChoices" aria-label="选择图表"></nav>
+        <section id="chartPreview" aria-live="polite"></section>
+      </div>
+      <footer><span id="chartNote"></span><button type="button" id="askWithChart" class="button primary">用这张图提问</button></footer>
+    </dialog>
+    <dialog id="chatMapDialog" class="chat-modal" aria-label="查看思维导图"></dialog>
+    <div id="toast" class="toast hidden" role="status"><span class="toast-dot"></span><span id="toastText"></span></div>
+    <script src="./decision.js"></script>
+    <script src="./message_display.js"></script>
+    <script src="./charts.js"></script>
+    <script src="./chat_charts.js"></script>
+    <script src="./chat_inserts.js"></script>
+    <script src="./chat_map.js"></script>
+    <script src="./conversation.js"></script>
+    <script src="./portrait.js"></script>
+    <script src="./recent_report.js"></script>
+    <script src="./report.js"></script>
+    <script src="./record_thread.js"></script>
+    <script src="./chat_quotes.js"></script>
+    <script src="./update.js"></script>
+    <script src="./home.js"></script>
+  </body>
+</html>

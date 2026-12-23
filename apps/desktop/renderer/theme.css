@@ -1,0 +1,93 @@
+/* 仅改变界面强调色。图表双方的粉蓝配色与风险、删除提示保留语义色。 */
+:root {
+  /* 主窗口、军师和悬浮窗共用。文字和控件间距比相邻分组间距小一级。 */
+  --ui-body:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --ui-heading:"Segoe UI Variable Display","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --ui-caption:12px;
+  --ui-label:13px;
+  --ui-section:18px;
+  --ui-tight:4px;
+  --ui-related:8px;
+  --ui-row:12px;
+  --ui-group:16px;
+  --ui-section-gap:24px;
+  --ui-radius:14px;
+  --ui-control:10px;
+  --theme-color:#137866;
+  --theme-tint:color-mix(in srgb,var(--theme-color) 9%,white);
+  --theme-soft:color-mix(in srgb,var(--theme-color) 4%,white);
+  --theme-border:color-mix(in srgb,var(--theme-color) 23%,white);
+  --theme-dark:color-mix(in srgb,var(--theme-color) 80%,#101c25);
+  --float-base:#142826;
+  --float-card:#192f2c;
+  --float-mint:#8be9c6;
+  --float-chip:#29433e;
+  --float-muted:#c4ddd5;
+  --float-edge:#39534e;
+}
+/* 每个节点对应一条可单独复制的消息，中线只连接同一方案内的消息。 */
+:is(.adv-choice.adv-multi .adv-part, .line.multi .part) {
+  position:relative;
+  &::before, &::after {
+    content:""; position:absolute; left:-10px; width:1px; pointer-events:none;
+    background:color-mix(in srgb,var(--accent) 26%,transparent);
+  }
+  &::before {
+    width:5px; height:5px; left:-12px; top:calc(50% - 2.5px); border-radius:50%;
+    background:color-mix(in srgb,var(--accent) 65%,transparent);
+  }
+  &::after { top:0; bottom:0; }
+  &:first-child::after { top:50%; }
+  &:last-child::after { bottom:50%; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.adv-choice,.line) button { transition:background-color .14s ease,color .14s ease; }
+}
+:root[data-tinted] {
+  --green:var(--theme-color);
+  --green-dark:var(--theme-dark);
+  --green-pale:var(--theme-tint);
+  --surface-green:var(--theme-tint);
+  --surface-soft:var(--theme-soft);
+  --bg:color-mix(in srgb,var(--theme-color) 3%,#fafbfc);
+  --ink:color-mix(in srgb,var(--theme-color) 24%,#192832);
+  --text:var(--ink);
+  --muted:color-mix(in srgb,var(--theme-color) 15%,#606976);
+  --line:color-mix(in srgb,var(--theme-color) 8%,#eceef1);
+  --float-base:color-mix(in srgb,var(--theme-color) 23%,#111820);
+  --float-card:color-mix(in srgb,var(--theme-color) 27%,#19202b);
+  --float-mint:color-mix(in srgb,var(--theme-color) 32%,white);
+  --float-chip:color-mix(in srgb,var(--theme-color) 32%,#273342);
+  --float-muted:color-mix(in srgb,var(--theme-color) 16%,white);
+  --float-edge:color-mix(in srgb,var(--float-mint) 22%,var(--float-base));
+}
+:root[data-tinted] :is(body.advisor-window,#recordDialog) {
+  --green:var(--theme-color); --green-dark:var(--theme-dark);
+  --surface:var(--theme-soft); --ink:inherit; --muted:inherit; --line:inherit;
+}
+:root[data-tinted] {
+  & .nav-item.active, & .adv-emblem, & .settings-icon, & #modelCount, & #modelOptions button[aria-current=true],
+  & .thread-avatar.self { background:var(--theme-tint);color:var(--theme-dark) }
+  & .nav-item.compose-nav:hover, & .button.primary:hover:not(:disabled) { background:var(--theme-dark);color:white }
+  & .button.soft:hover, & .key-input button:hover, & #advisorFloat:hover { color:var(--theme-dark);background:var(--theme-tint);border-color:var(--theme-border) }
+  & #settingsFetchModels, & #reportView #openAdvisorButton { background:var(--theme-tint); color:var(--theme-dark); border-color:var(--theme-border) }
+  & .form-field input:not([type="checkbox"]):focus, & .chat-composer:focus-within {
+    border-color:var(--green); box-shadow:0 0 0 3px var(--theme-tint);
+  }
+  & #appDecision:not(.decision-danger) { --action:var(--theme-color); --action-hover:var(--theme-dark); --tint:var(--theme-tint) }
+  & #xwTime button:is([aria-pressed=true],[data-accept]) { background:var(--theme-color) }
+  & #advisorState[data-active=true]::before, & .adv-signal i {background:var(--theme-color)}
+  & #advisorContext {background:var(--theme-soft);border-color:var(--theme-border)}
+  & .privacy-pane, & .adv-switch, & .chat-table th { background:var(--theme-soft) }
+  & .profile-avatar, & .side-avatar, & .session-card-avatar, & .recent-session-avatar,
+  & #reportView .report-evidence-ref, & #chatQuotesDialog #chatQuotesSynced:not([hidden]) {
+    background:var(--theme-tint); color:var(--theme-dark);
+  }
+  & #advisorContext, & #advisorContext p, & .privacy-copy p,
+  & .settings-form .form-field > span, & .settings-form .form-field > label:first-child { color:var(--ink) }
+  & .adv-choice button:hover, & #reportView .report-evidence-ref:hover { background:var(--theme-border) }
+  & #chatQuoteDraft { border-color:var(--theme-color); background:var(--theme-tint) }
+  & :focus-visible { outline-color:var(--theme-color) }
+  & * { scrollbar-color:var(--theme-border) transparent }
+  & ::selection { background:var(--theme-border); color:var(--theme-dark) }
+}

@@ -1,0 +1,175 @@
+#updateNotice, #recordDialog {
+  color:var(--ink); background:#fff; border:1px solid #dce9e6; border-radius:15px;
+  box-shadow:0 10px 38px #153c3320,0 2px 7px #12352d0a;
+  font:14px/1.65 "Microsoft YaHei UI",sans-serif;
+  & [hidden] { display:none !important; }
+  & :is(h2,h3,p) { margin:0; }
+  & .button { min-height:35px; padding:0 15px; }
+  & p { color:#546d6a; font-size:13px; }
+}
+#updateNotice {
+  margin:0; inset:auto; padding:13px 17px 13px 14px; position:fixed; pointer-events:none;
+  &:popover-open { display:flex; align-items:center; gap:12px; }
+  & strong { font-weight:650; }
+  & p { margin-top:1px; font-size:12px; font-variant-numeric:tabular-nums; }
+  & .sync-symbol { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; color:#157664; background:#e2f4ee; }
+  &.waiting .sync-symbol { color:#a46231; background:#fff1df; }
+  & .ui-icon { width:19px; height:19px; }
+}
+#metricsSheet .metrics-tools { display:flex; align-items:center; gap:12px; font-size:13px; color:var(--report-label); }
+#metricsSheet .metrics-tools .report-link { display:inline-flex; align-items:center; gap:5px; }
+#updateAnalysis[aria-busy="true"] { opacity:1; color:var(--green-dark); background:#e5f3ee; cursor:progress; }
+#recordDialog {
+  --row-gap:15px;
+  --surface:#f1f5f4;
+  --edge:22px;
+  --ink:#173839;
+  --green:#137866;
+  --green-dark:#0b6255;
+  --muted:#597171;
+  width:min(706px,91vw); height:min(780px,86vh); max-height:94vh; padding:0;
+  flex-direction:column; overflow:hidden; border-radius:18px;
+  background:var(--surface); font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;
+  &[open] { display:flex; }
+  &::backdrop { background:#0c312e45; }
+  & :is(header,.patch-toolbar,.patch-date,#patchSides,#patchSides button,.patch-actions,#patchDiscard) {
+    display:flex; align-items:center; gap:10px;
+  }
+  & header { padding:15px var(--edge); border-bottom:1px solid #dce7e5; background:white; gap:12px; }
+  & .patch-person { flex:1; min-width:0; }
+  & #patchAvatar .adv-avatar { width:42px; font-size:17px; }
+  & h2, & #patchWho { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  & h2 { font-size:18px; line-height:1.45; }
+  & #patchWho { color:var(--muted); font-size:12px; margin-top:1px; }
+  & :is(#patchClose,.patch-link,#patchDiscard button) {
+    background:none; border:0; color:var(--green-dark); padding:5px 9px; border-radius:8px; font-size:13px;
+    &:hover:not(:disabled) { background:#e9f5f1; }
+  }
+  & .patch-link { display:inline-flex; align-items:center; gap:5px; }
+  & .patch-link .ui-icon { width:16px; height:16px; }
+  & #patchClose { width:32px; height:32px; padding:0; display:grid; place-items:center; color:#536c68; margin-right:-6px; }
+  & .button { border-radius:9px; padding:0 15px; min-width:72px; font-size:14px; }
+  & .button.primary:disabled { opacity:1; color:#66817b; background:#eaf1ef; border-color:transparent; }
+  & #patchLog {
+    flex:1; min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:#b8ccc7 transparent;
+    overscroll-behavior:contain; padding:14px var(--edge) 7px; outline-offset:-3px;
+  }
+  & #patchSummary {
+    display:flex; align-items:center; justify-content:center; gap:12px; margin:19px auto 16px;
+    color:#537b74; font-size:12px; max-width:84%;
+    &::before,&::after { content:""; flex:1; height:1px; background:#d4e3df; }
+  }
+  & #patchHistory:empty + #patchSummary { margin-top:10px; }
+  & #patchHistory .adv-bubble { -webkit-user-select:text; }
+  & .adv-voice .adv-icon { stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; }
+  & #patchRows button {
+    border:0; padding:0; background:transparent;
+    &:hover .adv-bubble, &.editing .adv-bubble, &:focus-visible .adv-bubble {
+      outline:2px solid #7fc3b2; outline-offset:2px;
+    }
+    &:focus-visible { outline:none; }
+    & .patch-stamp { color:#647c78; font-size:12px; align-self:center; flex:none; font-variant-numeric:tabular-nums; }
+  }
+  & #patchEditor { padding:5px 14px 14px; }
+  & .patch-toolbar { justify-content:space-between; padding:7px 4px 9px; }
+  & #patchSides {
+    gap:3px; background:#e2ebe8; border-radius:11px; padding:3px;
+    & button {
+      gap:7px; padding:4px 12px 4px 6px; border:none; border-radius:8px; color:#4a6662;
+      background:none; font-size:13px;
+    }
+    & .adv-avatar { width:23px; font-size:12px; }
+    & span:last-child { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:9em; }
+    & button[aria-pressed=true] { background:#fff; color:var(--green-dark); font-weight:600; box-shadow:0 1px 4px #1e46401a; }
+    & button[aria-pressed=false]:hover { background:#f2f8f6; }
+  }
+  & .patch-date {
+    gap:4px;
+    & input {
+      font-size:13px; color:#385b56; padding:4px 7px; height:32px; background:transparent;
+      border:1px solid transparent; border-radius:8px; min-width:0; font-variant-numeric:tabular-nums;
+      &:focus, &:hover { background:#fff; border-color:#d5e3df; }
+      &::-webkit-calendar-picker-indicator { opacity:.62; cursor:pointer; }
+    }
+  }
+  & #patchBatchTitle { padding:5px; font-size:13px; color:#45645f; }
+  & .patch-composer { background:white; border:1px solid #d6e2df; border-radius:13px; padding:12px 12px 10px 14px; }
+  & textarea {
+    display:block; width:100%; field-sizing:content; min-height:48px; max-height:min(155px,18vh);
+    padding:0; resize:none; border:0; box-shadow:none; outline:0; font:15px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;
+    background:transparent; color:var(--ink); scrollbar-width:thin;
+    &:focus-visible { outline:0; }
+  }
+  & #patchBatch { min-height:100px; }
+  & .patch-actions { justify-content:flex-end; margin-top:6px; }
+  & .patch-hint { display:flex; align-items:center; gap:5px; margin-right:auto; font-size:12px; color:var(--muted); }
+  & .patch-hint .ui-icon { width:15px; height:15px; }
+  & [data-mode=batch] .patch-hint .ui-icon, & .patch-hint:has(#patchTip:empty) .ui-icon { display:none; }
+  & #patchDelete,& #patchDrop { color:#b34e3b; }
+  & #patchError,& #patchDiscard {
+    color:#994a2a; background:#fff3e6; padding:7px var(--edge); font-size:13px; overflow-wrap:anywhere;
+  }
+  & #patchDiscard span { margin-right:auto; }
+}
+@media (max-height:760px) {
+  #recordDialog {
+    height:91vh; --row-gap:11px; --edge:17px;
+    & header { padding-block:10px; }
+    & #patchEditor { padding:0 10px 10px; }
+    & .patch-toolbar { padding-block:5px 6px; }
+    & .patch-composer { padding:9px 10px 8px 12px; }
+    & textarea { min-height:37px; }
+    & #patchBatch { min-height:75px; }
+    & .button { min-height:32px; }
+    & #patchSummary { margin:14px auto; }
+  }
+}
+
+#updateVoiceDialog {
+  padding:24px; border:1px solid #dce9e5; border-radius:20px; color:var(--ink);
+  width:min(414px,calc(100vw - 32px)); background:#fff; box-shadow:0 18px 60px #082e2733;
+  &::backdrop { background:rgba(16,43,40,.31); }
+  & [hidden] { display:none !important; }
+  & header, & footer { display:flex; gap:13px; align-items:center; }
+  & small { display:block; font-size:12px; color:#487169; line-height:1.5; }
+  & h2 { margin:2px 0 0; font-size:18px; line-height:1.45; }
+  & .voice-mark { display:grid; place-items:center; flex:none; width:46px; height:46px; border-radius:15px; background:#e0f4ed; color:#127662; }
+  & .voice-mark svg { width:24px; height:24px; }
+  & #updateVoiceClose { margin:-8px -8px 0 auto; align-self:flex-start; border:none; background:none; display:grid; place-items:center; width:30px; height:30px; border-radius:9px; color:#55706b; }
+  & #updateVoiceClose:hover { background:#edf6f3; }
+  & #updateVoiceClose svg { width:17px; height:17px; }
+  & p { font-size:13px; line-height:1.8; margin:18px 0 22px; color:#45615d; }
+  & footer { justify-content:flex-end; gap:10px; }
+  & .button { min-height:38px; min-width:100px; margin:0; font-size:13px; padding:0 15px; border-radius:10px; }
+  & progress {display:block;appearance:none;width:100%;height:6px;border:none;margin-top:20px;}
+  & progress::-webkit-progress-bar {background:#e5efed;border-radius:8px;}
+  & progress::-webkit-progress-value {background:#147865;border-radius:8px;}
+}
+
+/* 数据还没返回时只显示活动状态，收到报告区块后再显示实际数量。 */
+#updateMeter:not([hidden]) {
+  display:flex; align-items:center; gap:9px; margin-right:4px; color:var(--green-dark);
+  font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap;
+  & span:empty { display:none; }
+}
+#updateProgress {
+  appearance:none; display:block; width:clamp(76px,8vw,138px); height:6px;
+  border:0; border-radius:6px; background:#d9e9e4; overflow:hidden;
+  &::-webkit-progress-bar { background:transparent; }
+  &::-webkit-progress-value { background:#13856e; border-radius:6px; transition:width .22s ease-out; }
+  &:indeterminate {
+    background:linear-gradient(90deg,transparent,#169174,transparent) no-repeat #d9e9e4;
+    background-size:65% 100%; animation:updateScanning 1.2s ease-in-out infinite;
+  }
+}
+@keyframes updateScanning { from { background-position:-170% 0; } to { background-position:270% 0; } }
+@media (prefers-reduced-motion:reduce) {
+  #updateProgress:indeterminate { animation:none; background-position:center; }
+  #updateProgress::-webkit-progress-value { transition:none; }
+}
+@media (max-width:1100px) {
+  #reportView .report-toolbar-actions:has(#updateMeter:not([hidden])) { gap:6px; }
+  #reportView .report-toolbar-actions:has(#updateMeter:not([hidden])) .button { padding-inline:10px; }
+  #updateProgress { width:62px; }
+  #updateMeter:not([hidden]) { gap:6px; margin-right:1px; }
+}

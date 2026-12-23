@@ -1,0 +1,47 @@
+#openChatCharts {
+  flex:none; display:grid; place-items:center; width:32px; height:32px; padding:0; margin-left:-4px;
+  color:#4b6965; background:none; border:0; border-radius:8px;
+  & .ui-icon { width:21px; height:21px; }
+  &:hover, &:focus-visible { color:var(--green); background:var(--green-pale); }
+}
+#chatMessages .thread-bubble:has(.session-chart) {
+  width:min(100%,680px); max-width:100%; min-width:0;
+  & .session-chart { margin-block:14px; }
+  & .session-chart:last-child { margin-bottom:1px; }
+}
+#chatChartsDialog {
+  width:min(856px,94vw); max-height:92vh; overflow:hidden;
+  &[open] { display:flex; flex-direction:column; }
+  & header, & footer { display:flex; align-items:center; gap:12px; padding:14px 22px; flex:none; }
+  & header { border-bottom:1px solid var(--line); }
+  & header>.ui-icon { width:22px; height:22px; color:var(--green); }
+  & h2 { font-size:18px; margin:0; color:#173d38; white-space:nowrap; }
+  & footer { border-top:1px solid var(--line); gap:18px; }
+  & footer span, & header span { flex:1; min-width:0; color:var(--muted); font-size:13px; line-height:1.55; }
+  & header span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+  & footer .button { font-size:14px; min-height:36px; padding:0 17px; }
+  & button:focus-visible { outline:2px solid var(--green); outline-offset:-2px; }
+}
+#chatChartsClose { display:grid; place-items:center; width:32px; height:32px; background:none; border:0; color:var(--muted); border-radius:8px; }
+#chatChartsClose:hover { background:#edf5f3; }
+.chart-browser { display:grid; grid-template-columns:151px minmax(0,1fr); height:clamp(310px,59vh,454px); min-height:0; }
+#chartChoices {
+  display:flex; flex-direction:column; gap:3px; padding:14px 10px; overflow:auto; background:#f5f9f8;
+  & button {
+    flex:1 0 32px; max-height:48px; background:none; border:0; border-radius:9px; font-size:14px; letter-spacing:.02em;
+    color:#4a625e; display:flex; gap:11px; align-items:center; justify-content:flex-start; padding:0 14px;
+  }
+  & button:hover { background:#e9f2ef; }
+  & button[aria-pressed=true] { background:#d9eee7; color:#096b59; font-weight:600; }
+  & svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+}
+#chartPreview {
+  min-width:0; min-height:0; padding:20px 26px; overflow:auto; display:flex; align-items:safe center;
+  justify-content:safe center; font-size:14px; color:var(--muted); scrollbar-width:thin;
+  &>.session-chart { width:100%; min-width:0; color:var(--ink); }
+}
+@media (max-height:700px) {
+  #chatChartsDialog :is(header,footer) { padding:9px 18px; }
+  #chartPreview { padding:10px 20px; }
+  #chartChoices { padding-block:9px; }
+}

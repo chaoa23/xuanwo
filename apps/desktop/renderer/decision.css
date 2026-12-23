@@ -1,0 +1,34 @@
+#appDecision {
+  -webkit-app-region: no-drag;
+  --action: #137866;
+  --action-hover: #0b6255;
+  --tint: #e2f4ee;
+  width: min(410px, calc(100vw - 36px));
+  max-height: calc(100vh - 36px);
+  margin: auto;
+  padding: 24px;
+  border: 1px solid #dce9e5;
+  border-radius: 20px;
+  color: #15332e;
+  background: white;
+  box-shadow: 0 20px 64px #082e2730;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  &::backdrop { background: rgb(13 43 39 / 31%); }
+  &.decision-danger { --action: #bd4136; --action-hover: #a9362d; --tint: #fceeea; }
+  & header, & footer { display:flex; align-items:center; gap:12px; }
+  & .decision-mark { width:42px; height:42px; display:grid; place-items:center; flex:none; border-radius:14px; color:var(--action); background:var(--tint); }
+  & svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  & h2 { margin:0; font-size:18px; font-weight:650; line-height:1.5; }
+  & p { margin:17px 0 0; font-size:14px; line-height:1.8; color:#345651; }
+  & aside { margin:12px 0 0; background:#f3f8f7; color:#4c6c66; border-radius:10px; font-size:12px; line-height:1.75; padding:11px 14px; }
+  & button { font:inherit; border:none; color:#29514a; background:none; }
+  & button:focus-visible { outline:2px solid var(--action); outline-offset:3px; }
+  & #decisionClose { align-self:flex-start; display:grid; place-items:center; width:30px; height:30px; flex:none; padding:0; margin:-7px -7px 0 auto; color:#55706b; border-radius:9px; }
+  & #decisionClose svg { width:17px; height:17px; }
+  & footer { justify-content:flex-end; margin-top:22px; gap:10px; }
+  & footer button { min-width:94px; min-height:38px; padding:0 15px; border-radius:10px; font-size:13px; font-weight:550; border:1px solid #d6e6e2; }
+  & #decisionClose:hover, & #decisionCancel:hover { background:#edf6f3; }
+  & #decisionAccept { background:var(--action); color:white; border-color:transparent; }
+  & #decisionAccept:hover { background:var(--action-hover); }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.build-cache/
+*.log
+*.dat
+*.db*
+*.sqlite*
+*.zip
+.env*
+settings.json
+*.pem
+*.key
+*.pfx
+*.dmp

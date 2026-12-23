@@ -1,0 +1,26 @@
+#xwHint {
+  position:fixed; inset:auto; margin:0; pointer-events:none; -webkit-app-region:no-drag;
+  width:max-content; max-width:min(320px,calc(100vw - 24px)); max-height:calc(100vh - 24px);
+  padding:8px 12px; border:1px solid #ffffff24; border-radius:9px;
+  color:#fff; background:#173d39; box-shadow:0 5px 16px #123c3429;
+  font:normal 12.5px/1.6 "Microsoft YaHei UI",sans-serif; overflow-wrap:anywhere; white-space:pre-line;
+  text-align:left; letter-spacing:.1px; font-variant-numeric:tabular-nums;
+}
+#xwHint[data-error] {
+  background:#fffaf4; border-color:#efd1ac; color:#884315; font-size:13px;
+}
+#xwHint[data-error]::before { content:"!"; display:inline-grid; place-items:center; width:17px;
+  height:17px; border-radius:50%; margin-right:8px; color:#fff; background:#be6827; font-weight:700; }
+@media (prefers-reduced-motion:no-preference) {
+  #xwHint:popover-open { animation:xwHintIn .12s ease-out; }
+  @keyframes xwHintIn { from { opacity:0; translate:0 2px; } }
+}
+@supports (appearance:base-select) {
+  #echoHistorySelect, #echoHistorySelect::picker(select) { appearance:base-select; }
+  #echoHistorySelect::picker-icon { color:#18786c; }
+  #echoHistorySelect::picker(select) { margin-block:5px; padding:5px; background:#fff; color:#163b37;
+    border:1px solid #dbe9e5; border-radius:12px; box-shadow:0 8px 26px #0f3f381c; max-height:270px; }
+  #echoHistorySelect option { border-radius:7px; padding:9px 12px; font:13px "Microsoft YaHei UI",sans-serif; }
+  #echoHistorySelect option:is(:hover,:focus-visible) { background:#f2f8f6; }
+  #echoHistorySelect option:checked { background:#e2f3ee; color:#107562; }
+}

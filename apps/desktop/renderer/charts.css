@@ -1,0 +1,53 @@
+/* 图表沿用所在气泡或报告的纸面。只用粉、蓝标识双方，克制网格。 */
+#chatMessages .thread-bubble:has(.session-chart) { width:min(100%,680px); max-width:100%; }
+.session-chart {
+  width:100%; min-width:0; max-width:100%; padding:3px 0;
+  color:#1b403d; text-align:left; white-space:normal; line-height:1.5;
+  font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+  & .sc-head, & .sc-key, & .sc-series, & .sc-zoom { display:flex; align-items:center; }
+  & .sc-head { justify-content:space-between; gap:8px; }
+  & .sc-title { font:bold 15px/1.45 "Microsoft YaHei UI",sans-serif; color:#143e3a; }
+  & button.sc-zoom {
+    padding:4px 6px; gap:5px; min-width:auto; min-height:0; border:0; border-radius:6px;
+    background:none; color:#24756a; flex:none; font-size:12px; line-height:18px; cursor:pointer;
+    &:hover { background:#e5f4ef; }
+    &:focus-visible { outline:2px solid #197465; outline-offset:1px; }
+  }
+  & .sc-key { gap:3px 14px; flex-wrap:wrap; margin-top:2px; line-height:18px; font-size:12px; color:#455f60; }
+  & .sc-note { color:#5c7574; margin-right:auto; }
+  & .sc-series { gap:6px; min-width:0; }
+  & .sc-series::before { content:""; width:10px; height:10px; flex:none; border-radius:3px; background:var(--series); }
+  &:is(.sc-line,.sc-radar) .sc-series::before {
+    width:18px; height:10px;
+    background:radial-gradient(circle at center,var(--series) 3.5px,transparent 4px),
+      linear-gradient(var(--series),var(--series)) 50% 50% / 100% 2px no-repeat;
+  }
+  & .sc-stage { position:relative; width:100%; margin-top:12px; }
+  & .sc-plot { display:block; overflow:visible; }
+  & .sc-plot, & .sc-plot * { user-select:none; -webkit-user-select:none; }
+  & .sc-point { cursor:pointer; outline:none; }
+  & .sc-point:focus-visible { outline:2px solid #188576; outline-offset:1px; }
+  & .sc-guide { visibility:hidden; }
+  & .sc-active .sc-guide { visibility:visible; }
+  & .sc-active text { fill:#0f675d; font-weight:650; }
+  &.sc-heatmap .sc-active { stroke:#7e264b; stroke-width:1.75; }
+  &.sc-bubble .sc-active circle:last-child { fill:#DB6487AA; }
+  &.sc-donut .sc-active circle { stroke-opacity:.72; }
+  & .sc-tip:not([hidden]) {
+    display:block; position:absolute; pointer-events:none; z-index:2; max-width:min(255px,100%);
+    background:#153d3af5; color:#fff; font-size:12px; line-height:1.55; border-radius:9px;
+    box-shadow:0 4px 12px #11392824; padding:8px 12px;
+  }
+  & .sc-tip-name { color:#c6ede5; font-weight:600; }
+}
+.sc-dialog {
+  border:0; border-radius:19px; background:#fff; margin:auto;
+  width:min(940px,94vw); max-height:90vh; padding:20px 26px 24px;
+  box-shadow:0 15px 58px #062b2738; overflow:auto;
+  &::backdrop { background:#08292275; }
+  & .sc-title { font-size:20px; }
+  & .sc-head { background:#fff; position:sticky; top:-20px; z-index:3; padding-block:8px; }
+  & .sc-key, & button.sc-zoom, & .sc-tip:not([hidden]) { font-size:14px; }
+  & .sc-stage { margin-top:22px; }
+}

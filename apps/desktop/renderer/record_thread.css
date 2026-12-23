@@ -1,0 +1,73 @@
+/* 微信引用与正文靠同一侧，长引文换行，短回复保持自身气泡宽度。 */
+.wx-reply {
+  display:flex; flex-direction:column; align-items:flex-start; min-width:0;
+}
+.wx-quote {
+  display:block; min-width:0; max-width:100%; margin-top:7px; padding-left:9px;
+  border-left:2px solid var(--quote-rule,#bacbc8); color:#576f6e; font-size:12px; line-height:1.5;
+  font-weight:400; white-space:pre-wrap; overflow-wrap:anywhere; text-align:left;
+}
+:is(.adv-message.self,.thread-row.is-user) .wx-reply {
+  align-items:flex-end;
+  & .wx-quote { padding:0 9px 0 0; border-left:0; border-right:2px solid var(--quote-rule,#bacbc8); }
+}
+.thread-row .wx-quote, .adv-message:not(button) .wx-quote { user-select:text; }
+:is(.adv-message.self,.thread-row.is-user) .adv-call { flex-direction:row-reverse; }
+.record-thread .adv-bubble.adv-call, .thread-bubble.adv-call {
+  display:flex; align-items:center; gap:5px; font-variant-numeric:tabular-nums;
+  &::before {
+    content:""; flex:none; width:17px; height:17px; background:currentColor;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 14q0-7 10-7t10 7q0 1-1 1h-4q-1 0-1-1v-2q-4-1.7-8 0v2q0 1-1 1H3q-1 0-1-1Z' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  &.is-video::before {
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='13' height='14' rx='3'/%3E%3Cpath d='M15 10l7-4v12l-7-4z'/%3E%3C/svg%3E");
+  }
+}
+.record-thread {
+  & .adv-avatar {
+    flex:none; display:grid; place-items:center; width:36px; aspect-ratio:1;
+    border-radius:50%; overflow:hidden; background:#f8dfc9; color:#985831; font-weight:600;
+    & img { width:100%; height:100%; object-fit:cover; }
+  }
+  & .self .adv-avatar { color:#266454; background:#d2e9e3; }
+  & .record-rows { display:flex; flex-direction:column; align-items:flex-start; }
+  & .record-rows.is-range-selecting {
+    &, & * { cursor:ns-resize; user-select:none; }
+  }
+  & .adv-date { align-self:center; margin:4px 0 var(--row-gap); font-size:12px; color:#657a79; }
+  & .adv-message {
+    display:flex; align-items:flex-start; gap:10px; max-width:92%; text-align:left;
+    margin-bottom:var(--row-gap); border-radius:10px; color:var(--ink);
+    &:last-child { margin-bottom:0; }
+    &.self { flex-direction:row-reverse; align-self:flex-end; }
+    &.unknown { align-self:center; font-size:12px; color:var(--muted); }
+    &.unknown .adv-bubble { padding:0; background:none; }
+  }
+  /* 仅多选按钮铺满可视行。两侧内边距维持原来的气泡宽度，行间空白上下各分一半。 */
+  & .record-rows > button.adv-message[aria-pressed] {
+    user-select:none;
+    --inset:var(--record-inset,0px);
+    --half-gap:calc(var(--row-gap) / 2);
+    box-sizing:border-box; width:calc(100% + 2 * var(--inset)); max-width:none; background:transparent;
+    margin:calc(-1 * var(--half-gap)) calc(-1 * var(--inset)) var(--half-gap);
+    padding:var(--half-gap) var(--inset); border-radius:0; outline-offset:-3px;
+    &:last-child { margin-bottom:calc(-1 * var(--half-gap)); }
+    &.peer { padding-right:calc(var(--inset) + var(--record-tail)); }
+    &.self { padding-left:calc(var(--inset) + var(--record-tail)); }
+    &.unknown { justify-content:center; }
+    &[aria-pressed=false]:enabled:is(:hover,:focus-visible) { background-color:color-mix(in srgb,var(--green) 5%,transparent); }
+    &[aria-pressed=true] {
+      background-color:color-mix(in srgb,var(--green) 13%,transparent);
+    }
+  }
+  & .adv-bubble {
+    display:block; padding:7px 12px; border:1px solid #e8efed; border-radius:10px; background:white;
+    text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; min-width:0; font-size:15px; line-height:1.55;
+  }
+  & .wx-reply .adv-bubble { max-width:100%; }
+  & .adv-message.self .adv-bubble { background:var(--green); color:#fff; border-color:transparent; }
+  & .adv-message:not(button) .adv-bubble { user-select:text; }
+  & .adv-message[data-kind=other]:not(.self) .adv-bubble { color:var(--muted); }
+  & .adv-voice { display:flex; align-items:center; gap:7px; font-size:13px; }
+  & .adv-voice .adv-icon { width:16px; height:16px; }
+}
