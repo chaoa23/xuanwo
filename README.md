@@ -2,7 +2,7 @@
 
 <h1 align="center">漩涡情感分析</h1>
 
-<p align="center">Windows x64 · 0.1.65 文本导入版 · 自选 AI 模型</p>
+<p align="center">Windows x64 · 0.1.65 · 自选 AI 模型</p>
 
 <p align="center"><a href="https://github.com/chaoa23/xuanwo/releases">下载便携版</a> · <a href="examples/sample.txt">示例聊天</a> · <a href="LICENSE">非商业许可</a></p>
 
@@ -14,7 +14,7 @@
 
 1. 从 [Releases](https://github.com/chaoa23/xuanwo/releases) 下载文件名以 `text-win-x64.zip` 结尾的便携包。完整解压，双击「漩涡情感分析.exe」。此包未签名。
 2. 在「设置」填写兼容 Chat Completions 的 API 地址、模型和所需的 API Key。测试连接后保存。生成完整报告需要模型支持流式响应和结构化内容。
-3. 点击「新建分析」，选择 UTF-8 编码的 TXT 文件。第一次可以用包里的「示例聊天.txt」试用。核对消息数、时间范围和服务地址，再点「开始分析」。
+3. 点击「新建分析」，选择聊天会话。核对消息数、时间范围和服务地址，再点「开始分析」。
 4. 在报告中点击「补入记录」，添加后续消息。漩涡聊聊和手动军师可结合已导入的内容回答问题。
 
 ## 文本格式
